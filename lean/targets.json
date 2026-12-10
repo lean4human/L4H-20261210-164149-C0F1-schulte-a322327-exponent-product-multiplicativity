@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164149-C0F1-schulte-a322327-exponent-product-multiplicativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $k$ and a positive integer $n$, let $v_p(n)$ be the exponent of the prime $p$ in $n$ and let $\\omega(n)$ be the number of distinct primes dividing $n$. Define\n\n$$\na_k(n)=\\left(\\prod_{\\substack{p\\mid n\\\\p\\ \\mathrm{prime}}}v_p(n)\\right)k^{\\omega(n)}.\n$$\n\nSchulte conjectured that for every integer $k$, both of the following hold.\n\n1. For all positive integers $m,n$ with $\\gcd(m,n)=1$, we have\n\n   $$\n   a_k(mn)=a_k(m)a_k(n).\n   $$\n\n2. For every prime $p$ and every positive integer $e$, we have\n\n   $$\n   a_k(p^e)=ke.\n   $$",
+          "title": "Schulte’s exponent-product multiplicativity conjecture (OEIS A322327)",
+          "value": "The coprime identity and the values at prime powers determine the arithmetic function for all positive integers and every integer parameter."
+        },
+        "zh": {
+          "statement": "给定整数 $k$ 和正整数 $n$，记 $v_p(n)$ 为素数 $p$ 在 $n$ 的素因数分解中的指数，$\\omega(n)$ 为 $n$ 的不同素因子的个数。定义\n\n$$\na_k(n)=\\left(\\prod_{\\substack{p\\mid n\\\\p\\ \\mathrm{prime}}}v_p(n)\\right)k^{\\omega(n)}.\n$$\n\n舒尔特猜想，对每个整数 $k$，下列两条均成立。\n\n1. 对任意满足 $\\gcd(m,n)=1$ 的正整数 $m,n$，有\n\n   $$\n   a_k(mn)=a_k(m)a_k(n).\n   $$\n\n2. 对任意素数 $p$ 和任意正整数 $e$，有\n\n   $$\n   a_k(p^e)=ke.\n   $$",
+          "title": "舒尔特的素因子指数乘积乘性猜想（OEIS A322327）",
+          "value": "互素乘法公式和素数幂取值共同确定了任意整数参数下这个算术函数在所有正整数上的取值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "A322327, first paragraph of COMMENTS (%C), beginning “Conjecture: Let k be some fixed integer”. The AUTHOR field dates the entry.",
+        "path": "README.md",
+        "prior_credit": "The Trureturing project proves both claims for every integer $k$ in the cited fixed Lean theorem. Its coprime identity holds for all coprime natural inputs, so it covers the positive inputs of the conjecture. The prime-power identity has the same primality and positivity hypotheses as the OEIS comment.",
+        "revision": "3b79e3b07183e536f6abd51a05494b6c3fd74719",
+        "sha256": "a1a9b5b55edfca6761e52caf1f2ab6781c9f1e23d10fc69ccfeaa928fec97a56"
+      },
+      "state": "preparing",
+      "target_digest": "9653abd05c846a46396cbd35f9f7979ed99e0cc119d7c7f81ace0c293241a5be"
+    }
+  }
 }
