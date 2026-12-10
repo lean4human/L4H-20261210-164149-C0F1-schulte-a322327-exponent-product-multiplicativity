@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime-factor finset of one is empty and ω 1 is zero, so its product and power are one for every integer k.",
+      "clause": "definition",
+      "conclusion": "The product of the exponents is multiplied by the integer power of k, in the order stated in the frozen source definition.",
+      "definitions": "The factors are n.factorization p cast to ℤ for exactly the primes in n.primeFactors. Mathlib ω n is the number of distinct prime divisors, with natural exponent type.",
+      "dependencies": "The imported Mathlib factorization and arithmetic-function notation give the same construction as the fixed upstream definition a.",
+      "hypotheses": "A positive natural n has the prime factorization used by both named OEIS sequences. The formula permits all integer signs for k.",
+      "nonvacuity": "At n equal to two the product takes the single exponent one and the weight is k to exponent one, showing a nontrivial parameter dependence.",
+      "quantifiers": "The definition takes k in the integers and n in the naturals. The OEIS assertion uses the definition on every positive n.",
+      "scope_and_credit": "OEIS line 200 gives Schulte’s formula via A005361 and A001221. The fixed Trureturing file defines the expanded function on lines 21 and 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer type includes zero and negative integers as well as positive integers. The k equal to two instance belongs to the full family.",
+      "clause": "integer-parameter-and-conjunction",
+      "conclusion": "The target is the conjunction of the two positive equalities asserted by Schulte, suitable for a proof of the proposition as written.",
+      "definitions": "Each conjunct uses the same schulteA322327 definition with integer output and the fixed parameter k.",
+      "dependencies": "The Lean conjunction directly represents the two asserted formulas and keeps their common integer parameter in scope.",
+      "hypotheses": "The outer integer quantifier has unrestricted sign. The hypotheses on the natural inputs are local to their respective conjuncts.",
+      "nonvacuity": "The quantifier includes k equal to zero, and both sets of inner hypotheses have explicit witnesses for that parameter.",
+      "quantifiers": "The binder ∀ k : ℤ is outside the conjunction, so both identities are required for every choice of the same arbitrary integer k.",
+      "scope_and_credit": "The conjunction records the entire Werner Schulte COMMENTS conjecture. The fixed Trureturing result k has a pair of conclusions with the same parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assumptions admit m or n equal to one, where the function value is one. They exclude a zero argument as specified by the positive domain.",
+      "clause": "coprime-multiplicativity",
+      "conclusion": "The value at the product of the two inputs equals the product of their values at the same k, as required by multiplicativity.",
+      "definitions": "Nat.Coprime for m and n means their gcd is one. The left function argument is the product m times n and the right multiplies two integer values.",
+      "dependencies": "The fixed result gives this equation with the coprimality hypothesis for all natural inputs. Its first conjunct specializes to the target domain by applying it to m, n and their coprimality proof.",
+      "hypotheses": "The arrows require 0 < m, 0 < n and m.Coprime n, exactly the positive coprime domain in the frozen README.",
+      "nonvacuity": "The natural inputs 2 and 3 are positive and coprime for any k, so the implication applies to distinct nonunit inputs.",
+      "quantifiers": "For each integer k, Lean quantifies over both natural inputs m and n, then imposes positivity on each.",
+      "scope_and_credit": "OEIS COMMENTS line 200 first asserts multiplicativity. The fixed Trureturing theorem gives the coprime equality on line 27 and its proof on lines 30–44.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one is included, giving the prime value k. The source’s strictly positive exponent excludes exponent zero.",
+      "clause": "prime-power-values",
+      "conclusion": "Lean equates the value at p raised to e to k times e, the direction and factors of the original asserted equality.",
+      "definitions": "The function argument p ^ e is a natural prime power, and the right-hand integer product is k times the coercion of e into ℤ.",
+      "dependencies": "The fixed upstream result has the same prime and positivity guards and the same integer coercion in its conclusion.",
+      "hypotheses": "The hypotheses p.Prime and 0 < e carry the source’s assumptions of a prime base and a positive exponent.",
+      "nonvacuity": "The natural prime p equal to two and exponent e equal to one satisfy both guards for every integer k.",
+      "quantifiers": "For every integer k the second conjunct quantifies over natural p and e, with p prime and e strictly positive.",
+      "scope_and_credit": "OEIS COMMENTS line 200 gives the general prime-power value. The fixed Trureturing theorem states it on line 28 and proves it on lines 45–48.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conventions apply together when n equals one and k equals zero. They make the value one at that boundary.",
+      "clause": "unit-and-zero-power-conventions",
+      "conclusion": "The normalization a_k(1) = 1 follows from the defining expression, including 0^0 = 1 under Lean’s zero-exponent convention.",
+      "definitions": "At n equal to one, n.primeFactors is empty and ω n is zero. Finset multiplication and natural exponentiation thus both return one.",
+      "dependencies": "The imported finite-product and power definitions implement empty product one and exponent zero one, and the distinct-factor count of one is zero.",
+      "hypotheses": "The base k is any integer. Input one lies in the positive range of the source definition and makes the exponent zero.",
+      "nonvacuity": "The specialization n equal to one and k equal to zero is an allowed instance of the definition and exercises both conventions.",
+      "quantifiers": "The frozen assumptions assert the normalization at input one for every integer k, including zero.",
+      "scope_and_credit": "The zero-power convention is explicit at OEIS line 200. The frozen README states the empty product and the resulting unit value, which Lean encodes in the definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "04473954ab86aeec76b0786975af53d38d37a22cdffc4b180df422fe41c0c796",
+  "repository": "lean4human/L4H-20261210-164149-C0F1-schulte-a322327-exponent-product-multiplicativity",
+  "reviewer_operation": "site-review-lDtqWjbE2AVPvGVG8mb-DtiBuwhlFGZ6djuh_8p7WoI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A322327 COMMENTS line 200 first defines the whole family for a fixed but arbitrary integer k on positive n, with 0^0 = 1. It then asserts multiplicativity and the prime-power values in one conjecture sentence. The frozen definition expands A005361 and A001221 and encodes the empty-product convention and the value at one. The complete positive-domain scope is carried by the two conjuncts under one integer quantifier. The subsequent parameter correspondences and the Dirichlet-inverse formula are recorded facts. The FORMULA section gives the k equals two case, and the fixed Trureturing result covers both universal clauses in the proof direction.",
+  "source_digest": "a1a9b5b55edfca6761e52caf1f2ab6781c9f1e23d10fc69ccfeaa928fec97a56",
+  "target_id": "proposition"
+}
