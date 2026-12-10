@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $k$ and a positive integer $n$, let $v_p(n)$ be the exponent of the prime $p$ in $n$ and let $\\omega(n)$ be the number of distinct primes dividing $n$. Define\n\n$$\na_k(n)=\\left(\\prod_{\\substack{p\\mid n\\\\p\\ \\mathrm{prime}}}v_p(n)\\right)k^{\\omega(n)}.\n$$",
+      "id": "definition",
+      "lean_fragment": "def schulteA322327 (k : ℤ) (n : ℕ) : ℤ :=\n  (∏ p ∈ n.primeFactors, (n.factorization p : ℤ)) * k ^ ω n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Schulte conjectured that for every integer $k$, both of the following hold.",
+      "id": "integer-parameter-and-conjunction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℤ,\n    (∀ m n : ℕ, 0 < m → 0 < n → m.Coprime n →\n      schulteA322327 k (m * n) = schulteA322327 k m * schulteA322327 k n) ∧\n    (∀ p e : ℕ, p.Prime → 0 < e → schulteA322327 k (p ^ e) = k * (e : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For all positive integers $m,n$ with $\\gcd(m,n)=1$, we have\n\n   $$\n   a_k(mn)=a_k(m)a_k(n).\n   $$",
+      "id": "coprime-multiplicativity",
+      "lean_fragment": "    (∀ m n : ℕ, 0 < m → 0 < n → m.Coprime n →\n      schulteA322327 k (m * n) = schulteA322327 k m * schulteA322327 k n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every prime $p$ and every positive integer $e$, we have\n\n   $$\n   a_k(p^e)=ke.\n   $$",
+      "id": "prime-power-values",
+      "lean_fragment": "    (∀ p e : ℕ, p.Prime → 0 < e → schulteA322327 k (p ^ e) = k * (e : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter $k$ can be any integer. Take the empty product to be $1$ and adopt $0^0=1$, so $a_k(1)=1$ for every $k$.",
+      "id": "unit-and-zero-power-conventions",
+      "lean_fragment": "def schulteA322327 (k : ℤ) (n : ℕ) : ℤ :=\n  (∏ p ∈ n.primeFactors, (n.factorization p : ℤ)) * k ^ ω n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3b79e3b07183e536f6abd51a05494b6c3fd74719",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states both assertions for a single arbitrary integer parameter and matches the positive domains in the OEIS comment. The prepared proof applies the fixed Trureturing declaration to both conjuncts.",
+      "credit": "Werner Schulte posed the conjecture in the first COMMENTS paragraph of OEIS A322327. The AUTHOR field dates the sequence entry to December 3, 2018. The cited fixed Trureturing theorem proves both clauses for the full integer-parameter family.",
+      "motivation": "Coprime multiplicativity and the prime-power values allow the positive integer inputs to be evaluated through their prime factorizations for every integer parameter.",
+      "statement": "For an integer $k$ and a positive integer $n$, let $v_p(n)$ be the exponent of the prime $p$ in $n$ and let $\\omega(n)$ be the number of distinct primes dividing $n$. Define\n\n$$\na_k(n)=\\left(\\prod_{\\substack{p\\mid n\\\\p\\ \\mathrm{prime}}}v_p(n)\\right)k^{\\omega(n)}.\n$$\n\nSchulte conjectured that for every integer $k$, both of the following hold.\n\n1. For all positive integers $m,n$ with $\\gcd(m,n)=1$, we have\n\n   $$\n   a_k(mn)=a_k(m)a_k(n).\n   $$\n\n2. For every prime $p$ and every positive integer $e$, we have\n\n   $$\n   a_k(p^e)=ke.\n   $$",
+      "title": "Schulte’s exponent-product multiplicativity conjecture (OEIS A322327)"
+    },
+    "zh": {
+      "contribution": "Lean 目标在同一个任意整数参数下陈述两个合取项，并保留 OEIS 评论中的正整数范围。拟提交的解答调用固定版本的 Trureturing 声明证明这两个合取项。",
+      "credit": "韦尔纳·舒尔特在 OEIS A322327 的 COMMENTS 首段提出这项猜想。2018 年 12 月 3 日见条目的 AUTHOR 栏。所引固定版本的 Trureturing 定理证明了任意整数参数下的两条断言。",
+      "motivation": "互素乘法公式与素数幂的取值一起给出按素因数分解计算该函数的方法，适用于每个整数参数和每个正整数自变量。",
+      "statement": "给定整数 $k$ 和正整数 $n$，记 $v_p(n)$ 为素数 $p$ 在 $n$ 的素因数分解中的指数，$\\omega(n)$ 为 $n$ 的不同素因子的个数。定义\n\n$$\na_k(n)=\\left(\\prod_{\\substack{p\\mid n\\\\p\\ \\mathrm{prime}}}v_p(n)\\right)k^{\\omega(n)}.\n$$\n\n舒尔特猜想，对每个整数 $k$，下列两条均成立。\n\n1. 对任意满足 $\\gcd(m,n)=1$ 的正整数 $m,n$，有\n\n   $$\n   a_k(mn)=a_k(m)a_k(n).\n   $$\n\n2. 对任意素数 $p$ 和任意正整数 $e$，有\n\n   $$\n   a_k(p^e)=ke.\n   $$",
+      "title": "舒尔特的素因子指数乘积乘性猜想（OEIS A322327）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164149-C0F1-schulte-a322327-exponent-product-multiplicativity",
+  "review_scope": {
+    "boundary_cases": "Input one gives an empty factor set and distinct-factor count zero, so the function equals one even for k equal to zero. Positive e permits exponent one. The target restricts coprime inputs and the prime-power exponent to their positive domains.",
+    "correspondence": {
+      "conclusion": "For each k the target asserts both the coprime-product equality and the prime-power equality. The right side of the latter multiplies k by the integer coercion of e.",
+      "correspondence": "The frozen README expands the sequence names in the OEIS definition. The product, factors, power and integer codomain correspond to schulteA322327, and both universally quantified equalities correspond to the two conjuncts of wishpool_target_prop.",
+      "definitions": "A005361 is the product of prime-factorization exponents. A001221 counts distinct prime divisors. The Lean definition multiplies the exponent product over n.primeFactors by k raised to the natural exponent ω n.",
+      "hypotheses": "The parameter k ranges through all integers. The first conjunct assumes positive coprime natural inputs m and n. The second conjunct assumes a natural prime p and a positive natural exponent e.",
+      "reviewer": "site-review-lDtqWjbE2AVPvGVG8mb-DtiBuwhlFGZ6djuh_8p7WoI",
+      "scope": "The conjunction keeps the two assertions from the same conjecture sentence. The FORMULA line concerns the k equals two specialization. The following COMMENTS paragraph concerns the Dirichlet inverse A355837.",
+      "source_statement": "The first COMMENTS paragraph of OEIS A322327 defines the integer-parameter family on positive integers and asks for multiplicativity and the prime-power evaluation."
+    },
+    "dependencies": "The target imports Mathlib.NumberTheory.ArithmeticFunction.Misc for factorization and the distinct prime factor count. The candidate Solution additionally imports the fixed Trureturing module and invokes result for each k.",
+    "domains": "Lean uses ℤ for k and for the value of the function. The input type is ℕ and the two target clauses impose positivity on m, n and e as stated. Nat.Prime already forces a positive prime base.",
+    "nonvacuity": "For every integer k, the pair m = 2, n = 3 satisfies the first hypotheses, and p = 2, e = 1 satisfies the second hypotheses. Each clause also applies when the parameter is zero or negative.",
+    "preparer": "site-publication-3b79e3b07183e536f6abd51a05494b6c3fd74719",
+    "reviewer": "site-review-lDtqWjbE2AVPvGVG8mb-DtiBuwhlFGZ6djuh_8p7WoI",
+    "source_sha256": "a1a9b5b55edfca6761e52caf1f2ab6781c9f1e23d10fc69ccfeaa928fec97a56",
+    "target_digest": "9653abd05c846a46396cbd35f9f7979ed99e0cc119d7c7f81ace0c293241a5be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "A322327, first paragraph of COMMENTS (%C), beginning “Conjecture: Let k be some fixed integer”. The AUTHOR field dates the entry.",
+    "path": "README.md",
+    "prior_credit": "The Trureturing project proves both claims for every integer $k$ in the cited fixed Lean theorem. Its coprime identity holds for all coprime natural inputs, so it covers the positive inputs of the conjecture. The prime-power identity has the same primality and positivity hypotheses as the OEIS comment.",
+    "revision": "3b79e3b07183e536f6abd51a05494b6c3fd74719",
+    "sha256": "a1a9b5b55edfca6761e52caf1f2ab6781c9f1e23d10fc69ccfeaa928fec97a56"
+  },
+  "source_digest": "a1a9b5b55edfca6761e52caf1f2ab6781c9f1e23d10fc69ccfeaa928fec97a56",
+  "sources": {
+    "README.md": {
+      "sha256": "a1a9b5b55edfca6761e52caf1f2ab6781c9f1e23d10fc69ccfeaa928fec97a56"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.ArithmeticFunction.Misc\n\nopen ArithmeticFunction\nopen scoped ArithmeticFunction.omega\nopen scoped BigOperators\n\n/-- The product of the prime exponents of n, weighted by a power of k. -/\ndef schulteA322327 (k : ℤ) (n : ℕ) : ℤ :=\n  (∏ p ∈ n.primeFactors, (n.factorization p : ℤ)) * k ^ ω n\n\n/-- The two claims in Schulte's OEIS A322327 conjecture. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℤ,\n    (∀ m n : ℕ, 0 < m → 0 < n → m.Coprime n →\n      schulteA322327 k (m * n) = schulteA322327 k m * schulteA322327 k n) ∧\n    (∀ p e : ℕ, p.Prime → 0 < e → schulteA322327 k (p ^ e) = k * (e : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "9653abd05c846a46396cbd35f9f7979ed99e0cc119d7c7f81ace0c293241a5be"
+  },
+  "target_id": "proposition"
+}
